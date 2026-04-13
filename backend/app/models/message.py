@@ -11,7 +11,8 @@ from datetime import datetime
 from typing import Optional
 
 from sqlalchemy import DateTime, Float, ForeignKey, String, Text, func
-from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.types import JSON
+from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -52,7 +53,7 @@ class Message(Base):
 
     # Whisper STT confidence data
     whisper_confidence: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
-    word_confidences: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
+    word_confidences: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
 
     # Per-message CEFR and motivation signals
     cefr_signal: Mapped[Optional[str]] = mapped_column(String(15), nullable=True)

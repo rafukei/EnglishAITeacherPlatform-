@@ -10,7 +10,8 @@ from datetime import date, datetime
 from typing import Optional
 
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, String, Text, func
-from sqlalchemy.dialects.postgresql import ARRAY, UUID
+from sqlalchemy.types import JSON
+from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -46,7 +47,7 @@ class Assignment(Base):
     # Assignment content
     topic: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     vocabulary_list: Mapped[Optional[list]] = mapped_column(
-        ARRAY(String), nullable=True
+        JSON, nullable=True
     )
     grammar_focus: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
     resource_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)

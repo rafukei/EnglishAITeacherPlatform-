@@ -91,7 +91,10 @@ class User(Base):
     errors = relationship("ErrorLog", back_populates="user", lazy="selectin")
     badges = relationship("Badge", back_populates="user", lazy="selectin")
     streak = relationship("Streak", back_populates="user", uselist=False, lazy="selectin")
-    cefr_assessments = relationship("CefrAssessment", back_populates="user", lazy="selectin")
+    cefr_assessments = relationship(
+        "CefrAssessment", back_populates="user",
+        foreign_keys="CefrAssessment.user_id", lazy="selectin"
+    )
 
     def __repr__(self) -> str:
         return f"<User {self.username} role={self.role} cefr={self.confirmed_cefr}>"

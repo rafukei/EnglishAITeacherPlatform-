@@ -23,6 +23,7 @@ bcrypt>=4.0.0,<5.0.0
 pydantic>=2.5.0,<3.0.0
 pydantic-settings>=2.1.0,<3.0.0
 python-dotenv>=1.0.0
+email-validator>=2.0.0               # Pydantic EmailStr support
 
 # ── Redis / Cache ─────────────────────────────────────────────
 redis[hiredis]>=5.0.0,<6.0.0
@@ -53,3 +54,4 @@ pytest-asyncio>=0.23.0,<1.0.0
 httpx                               # Already above, used by TestClient
 faker>=22.0.0,<30.0.0              # Test data generation
 pytest-cov>=4.1.0,<6.0.0           # Coverage reports
+aiosqlite>=0.20.0                   # Async SQLite for tests

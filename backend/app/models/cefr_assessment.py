@@ -11,7 +11,8 @@ from datetime import datetime
 from typing import Optional
 
 from sqlalchemy import DateTime, Float, ForeignKey, String, Text, func
-from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.types import JSON
+from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -54,7 +55,7 @@ class CefrAssessment(Base):
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     # Full AI placement test JSON data
-    placement_data: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
+    placement_data: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
 
     # Timestamp
     timestamp: Mapped[datetime] = mapped_column(
