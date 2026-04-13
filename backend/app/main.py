@@ -79,7 +79,7 @@ def create_app() -> FastAPI:
     from app.routers import auth, student, teacher, audio, telegram_webhook
 
     app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
-    app.include_router(student.router, prefix="/api/student", tags=["Student"])
+    app.include_router(student.router)
     app.include_router(teacher.router, prefix="/api/teacher", tags=["Teacher"])
     app.include_router(audio.router, prefix="/api/audio", tags=["Audio"])
     app.include_router(
