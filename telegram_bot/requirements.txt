@@ -1,0 +1,4 @@
+# Telegram bot dependencies
+python-telegram-bot>=21.0,<22.0
+httpx>=0.26.0,<1.0.0
+python-dotenv>=1.0.0
